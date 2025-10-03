@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Boyfriend's Day!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="page-envelope" class="page active">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-top"></div>
+                <div class="envelope-bottom"></div>
+                <button class="seal-button" onclick="openEnvelope()">
+                    <div class="coin"></div>
+                </button>
+            </div>
+            <p class="initial-text">Click the seal to open your surprise!</p>
+        </div>
+    </div>
+
+    <div id="page-reveal" class="page">
+        <div class="reveal-content">
+            <h1 class="main-title">HAPPY BOYFRIEND'S DAY</h1>
+            <p class="subtitle">Click the present to open your surprise!</p>
+            <div class="gift-box" onclick="goToGifts()">
+                </div>
+        </div>
+    </div>
+
+    <div id="page-gifts" class="page">
+        <div class="gift-menu-container">
+            <div class="decoration-top">GIFTS FOR YOU</div>
+            <p class="menu-prompt">Choose any gift you want!</p>
+            <div class="gift-options">
+                <div class="gift-item" onclick="showGift('memories')">
+                    <div class="icon camera-icon"></div>
+                    <p>Our memories</p>
+                </div>
+                <div class="gift-item" onclick="showGift('flowers')">
+                    <div class="icon flower-icon"></div>
+                    <p>Flowers for you</p>
+                </div>
+                <div class="gift-item" onclick="showGift('letter')">
+                    <div class="icon letter-icon"></div>
+                    <p>A Letter to you</p>
+                </div>
+            </div>
+            <div class="decoration-bottom"></div>
+        </div>
+    </div>
+
+    <div id="gift-memories" class="gift-page">
+        <h2 class="gift-title">Our Memories</h2>
+        <div class="photo-collage">
+            <img src="memories/photo1.jpg" alt="Memory 1">
+            <img src="memories/photo2.jpg" alt="Memory 2">
+            <img src="memories/photo3.jpg" alt="Memory 3">
+            <img src="memories/photo4.jpg" alt="Memory 4">
+            <img src="memories/photo5.jpg" alt="Memory 5">
+            <img src="memories/photo6.jpg" alt="Memory 6">
+            <img src="memories/photo7.jpg" alt="Memory 7">
+            <img src="memories/photo8.jpg" alt="Memory 8">
+            <img src="memories/photo9.jpg" alt="Memory 9">
+            <img src="memories/photo10.jpg" alt="Memory 10">
+        </div>
+        <button class="back-button" onclick="goToGifts()">Go back</button>
+    </div>
+
+    <div id="gift-flowers" class="gift-page">
+        <h2 class="gift-title">Flowers for you</h2>
+        <div class="flower-card-container">
+            <div class="flower-image"></div>
+            <p class="flower-line line-1">You're my safe place, my happy thought, and my biggest blessing.</p>
+            <p class="flower-line line-2">I still get butterflies just thinking about you.</p>
+            <p class="flower-line line-3">You make ordinary days feel like adventures. So lucky to call you mine!</p>
+            <p class="flower-line line-4">Like the wave I'll come back to you even if you push me away.</p>
+            <p class="flower-line line-5">You're not just my boyfriend, you're my favorite person.</p>
+            <p class="flower-line line-6">Falling for you was the easiest thing I've ever done.</p>
+            <p class="flower-line line-7">With you, life is better, love is deeper, and laughter is louder.</p>
+            <p class="flower-line line-8">I don't know where life will take us, but I know I want to walk every step with you.</p>
+        </div>
+        <button class="back-button" onclick="goToGifts()">Go back</button>
+    </div>
+
+    <div id="gift-letter" class="gift-page">
+        <h2 class="gift-title">A Letter to you</h2>
+        <div class="letter-content">
+            <div class="lined-paper">
+                <p>To my favorite boy in the whole entire universe, I have so much love for you baby. You always take care of me, protect me, and love me so I am so grateful to be yours. Even on my bad days, you always find a way to turn it into the best day ever and I thank you for that.</p>
+                <p>Just like that I hope that in quiet hours, when the world feels heavy, you remember there was someone who looked at you and saw something worth holding on to. That love may not be beside you anymore, but it still lives with you, tucked in the small spaces where you once let me in. And if one day you feel a warmth you cannot explain, soft and fleeting like memory, maybe that’s just me, somewhere in time, still keeping my promise.</p>
+                <p>AND as I already told you many times once again I want to remind you I am always there for you so, **Find me when your family hurts you. Find me when your friends let you down. Find me when the world feels too heavy to carry alone. When you are tired of being strong, When silence gets loud and no one seems to hear you, Find me. I will always be there no matter what. I won't promise to fix everything, But I promise you won't face it alone. I will sit with you in the dark, I will remind you of your light, And I will try my best to bring back your smile piece by piece.** Also, **Find me when joy finds you. When you want to share it with someone. Find me in your happiest moments. Find me in laughter, as much as you find me in your moments of darkness and melancholy. Be true to me, always, Your are never a burden to me. Okay?**</p>
+                <p>If God gave me a chance to wish I had ask for nothing but a lifetime in your arms cause in your love I have already found everything. Every moment with you feels like heaven so I will never let you go baby. No matter what, I will always fights for us because you are all that matters to me. You make my heart beat skip every time you look at me with those beautiful eyes.</p>
+                <p>YOU DESERVES EVERYTHING. I WOULD DO ANYTHING TO MAKE YOU FEEL LOVED AND CARED FOR. I WANNA BE THAT PERSON WHO NEVER MAKES YOU GUESS IF YOU MATTERS. I WANNA SHOW YOU THROUGH EVERY WORD, EVERY ACTION, THAT YOU ARE ENOUGH JUST AS YOU ARE. I’LL BE THERE ON YOUR GOOD DAYS, YOUR HARD DAYS, AND ALL THE RANDOM LITTLE MOMENTS IN BETWEEN. YOU DESERVES TO BE SPOILED WITH LOVE, CONSTANT COMFORT, AND SO MUCH MORE. I’M GONNA KEEP REMINDING YOU HOW IMPORTANT YOU ARE TO ME, BECAUSE YOU REALLY DOES MEAN THAT MUCH I LOVE YOU WITH ALL MY HEARTTTT</p>
+                <p class="closing">Loving you is such a privilege and I will never ever ever take that for granted.<br>I heart you, Forever & Always.</p>
+            </div>
+        </div>
+        <button class="back-button" onclick="goToGifts()">Go back</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

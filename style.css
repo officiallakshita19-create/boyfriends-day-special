@@ -1,0 +1,407 @@
+/* Base Styles */
+:root {
+    --blue-primary: #86A8E7; /* Light Blue */
+    --blue-dark: #3A69A5;   /* Darker Blue for accents */
+    --background-color: #f7f7f7;
+    --font-handwriting: 'Pacifico', cursive;
+    --font-sans: 'Quicksand', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--background-color);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Page Management and Transitions */
+.page, .gift-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--background-color);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    overflow-y: auto; /* Allow scrolling for content pages */
+    padding: 20px;
+}
+
+.page.active, .gift-page.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- 1. Envelope Page Styling --- */
+#page-envelope {
+    background-color: var(--blue-primary); /* Full Blue Background */
+    flex-direction: column;
+}
+
+.envelope-container {
+    text-align: center;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #4A90E2; /* Darker blue envelope */
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.envelope-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(135deg, #6AA9F2 50%, transparent 50%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.seal-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10;
+}
+
+.coin {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffd700, #ffae42); /* Gold/Coin color */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    border: 5px solid rgba(255,255,255,0.7);
+}
+
+.seal-button:hover .coin {
+    transform: scale(1.05);
+}
+
+.initial-text {
+    color: white;
+    margin-top: 40px;
+    font-size: 1.2em;
+}
+
+
+/* --- 2. Reveal Page Styling --- */
+#page-reveal {
+    background-color: var(--background-color);
+}
+
+.reveal-content {
+    text-align: center;
+    padding: 50px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+
+.main-title {
+    font-family: var(--font-handwriting);
+    font-size: 3em;
+    color: var(--blue-dark);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.gift-box {
+    width: 150px;
+    height: 150px;
+    margin: 20px auto;
+    cursor: pointer;
+    background-color: var(--blue-primary);
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.gift-box:before, .gift-box:after {
+    content: '';
+    position: absolute;
+    background-color: white; /* White ribbon */
+}
+
+.gift-box:before { /* Vertical ribbon */
+    width: 25px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-box:after { /* Horizontal ribbon */
+    width: 100%;
+    height: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.gift-box:hover {
+    transform: scale(1.05);
+}
+
+/* --- 3. Gift Selection Menu Styling --- */
+#page-gifts {
+    background-color: #E8F0FF; /* Very light blue background */
+}
+
+.gift-menu-container {
+    text-align: center;
+    padding: 40px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+
+.decoration-top {
+    font-family: var(--font-handwriting);
+    font-size: 2.5em;
+    color: var(--blue-dark);
+    margin-bottom: 20px;
+}
+
+.menu-prompt {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.gift-options {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.gift-item {
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.gift-item:hover {
+    transform: translateY(-10px);
+}
+
+.icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+    background-color: var(--blue-primary);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Custom Icon Shapes (Simple CSS representations) */
+.camera-icon:before { content: '📷'; font-size: 45px; }
+.flower-icon:before { content: '🌸'; font-size: 45px; }
+.letter-icon:before { content: '✉️'; font-size: 45px; }
+
+/* --- 4. Memories Page Styling --- */
+#gift-memories {
+    flex-direction: column;
+}
+
+.photo-collage {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 photos per row */
+    gap: 15px;
+    padding: 20px;
+    max-width: 1000px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.photo-collage img {
+    width: 100%;
+    height: 150px; /* Fixed height for consistent look */
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s;
+    border: 3px solid var(--blue-primary);
+}
+
+.photo-collage img:hover {
+    transform: scale(1.05);
+}
+
+/* --- 5. Flower Card Page Styling --- */
+#gift-flowers {
+    flex-direction: column;
+}
+
+.flower-card-container {
+    position: relative;
+    width: 700px;
+    height: 500px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.flower-image {
+    width: 200px;
+    height: 300px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><defs><style>.cls-1{fill:%23a8c5ff;}.cls-2{fill:%234a90e2;}</style></defs><path class="cls-1" d="M100,0A40,40,0,0,0,60,40V260a40,40,0,0,0,80,0V40A40,40,0,0,0,100,0Z" transform="translate(0 0)"/><path class="cls-2" d="M100,280c-10,0-15-5-15-15s5-15,15-15,15,5,15,15S110,280,100,280Z" transform="translate(0 0)"/><path class="cls-2" d="M100,100a10,10,0,0,1-10-10V40a10,10,0,0,1,20,0v50A10,10,0,0,1,100,100Z" transform="translate(0 0)"/><path class="cls-2" d="M80,100h40a10,10,0,0,0,0-20H80a10,10,0,0,0,0,20Z" transform="translate(0 0)"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    /* Replace with an actual Forget-Me-Not image for better looks */
+}
+
+.flower-line {
+    position: absolute;
+    font-size: 0.95em;
+    width: 200px;
+    text-align: right;
+    border-bottom: 1px dashed var(--blue-primary);
+    padding-bottom: 5px;
+    color: var(--blue-dark);
+}
+
+/* Positioning for the 8 lines */
+.line-1 { top: 50px; left: 50px; }
+.line-2 { top: 150px; left: 50px; }
+.line-3 { top: 280px; left: 50px; }
+.line-4 { top: 400px; left: 50px; }
+
+.line-5, .line-6, .line-7, .line-8 {
+    text-align: left;
+    left: auto;
+    right: 50px;
+}
+
+.line-5 { top: 80px; }
+.line-6 { top: 180px; }
+.line-7 { top: 280px; }
+.line-8 { top: 380px; }
+
+
+/* --- 6. Letter Page Styling --- */
+#gift-letter {
+    flex-direction: column;
+}
+
+.letter-content {
+    max-width: 700px;
+    background-color: var(--blue-dark); /* Blue Paper Look */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transform: rotate(-2deg); /* Tilted effect */
+    margin-bottom: 20px;
+}
+
+.lined-paper {
+    background-color: #E6F3FF; /* Very light blue for "paper" */
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 50px solid #f9caca; /* Red margin line effect */
+    position: relative;
+    line-height: 1.6;
+    font-size: 1em;
+    color: #000;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.lined-paper p {
+    margin-bottom: 15px;
+    /* Create blue line effect */
+    background-image: repeating-linear-gradient(to bottom, transparent, transparent 24px, var(--blue-primary) 25px);
+    line-height: 25px;
+    padding: 2px 0;
+}
+
+.closing {
+    text-align: right;
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+}
+
+
+/* --- Shared Button Styling --- */
+.gift-title {
+    font-family: var(--font-handwriting);
+    font-size: 2.5em;
+    color: var(--blue-dark);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.back-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: 2px solid var(--blue-dark);
+    background-color: transparent;
+    color: var(--blue-dark);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-button:hover {
+    background-color: var(--blue-dark);
+    color: white;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .main-title { font-size: 2em; }
+    .gift-options { flex-direction: column; gap: 20px; }
+    .icon { width: 80px; height: 80px; }
+    .gift-menu-container { width: 90%; }
+    .photo-collage { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .flower-card-container { width: 95%; height: auto; padding: 20px; }
+    .flower-line { width: 45%; font-size: 0.8em; }
+    .line-1 { top: 50px; left: 10px; }
+    .line-5 { right: 10px; }
+    .letter-content { width: 100%; }
+}
